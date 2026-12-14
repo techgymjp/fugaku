@@ -102,7 +102,7 @@ dialog form { text-align: center; margin-top: 12px; }
 }
 .play-head {
   display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px;
-  padding: 10px 150px 10px 16px; border-bottom: 1px solid var(--line); background: rgba(0,0,0,.25);
+  padding: 10px 200px 10px 16px; border-bottom: 1px solid var(--line); background: rgba(0,0,0,.25);
 }
 .progress, .total { font-size: 15px; color: var(--muted); white-space: nowrap; }
 .total span { color: var(--gold); font-size: 20px; }
@@ -254,7 +254,7 @@ dialog form { text-align: center; margin-top: 12px; }
   .result-box .menu { margin-top: 8px; }
 
   /* 出題画面: 上に細い帯、左に絵、右に操作 */
-  .play-head { grid-template-columns: auto 1fr auto; grid-template-rows: auto; padding: 4px 150px 4px 10px; min-height: 0; }
+  .play-head { grid-template-columns: auto 1fr auto; grid-template-rows: auto; padding: 4px 196px 4px 10px; min-height: 0; }
   .play-head .q-title { grid-row: 1; grid-column: 2; }
   .play-head .total { grid-row: 1; grid-column: 3; margin: 0; }
   .q-title .name { font-size: 16px; white-space: nowrap; }
@@ -292,3 +292,27 @@ dialog form { text-align: center; margin-top: 12px; }
   .store-link { top: 6px; left: 8px; padding: 4px 12px 4px 8px; }
 }
 /* web-only:end */
+
+/* ---------- 言語のプルダウン ---------- */
+select.lang-toggle { appearance: none; -webkit-appearance: none; padding: 0 12px; max-width: 140px; text-align: center; }
+select.lang-toggle option { color: #000; background: #fff; }
+
+/* ---------- アラビア語（右から左） ---------- */
+/* 絵・なぞる面・タイマーは向きを変えない。数字の並びもそのまま */
+[dir="rtl"] .stage, [dir="rtl"] .timer, [dir="rtl"] #score-total, [dir="rtl"] .progress { direction: ltr; }
+[dir="rtl"] .corner { right: auto; left: 12px; }
+[dir="rtl"] .store-link { left: auto; right: 12px; }
+[dir="rtl"] .howto-box ol { text-align: right; padding-left: 0; padding-right: 1.4em; }
+[dir="rtl"] .result-list { text-align: right; }
+[dir="rtl"] .hint { text-align: right; }
+[dir="rtl"] .play-head { padding: 10px 16px 10px 200px; }
+@media (orientation: landscape) and (max-height: 500px) {
+  [dir="rtl"] .play-head { padding: 4px 10px 4px 196px; }
+  [dir="rtl"] .play-foot { padding: 8px 4px 8px 12px; }
+}
+/* タイ語・アラビア語・韓国語・中国語は端末の文字（ゴシック系）で、字が欠けないようにする */
+html[lang="th"] body { font-family: "Noto Sans Thai", "Leelawadee UI", Tahoma, sans-serif; }
+html[lang="ar"] body { font-family: "Noto Naskh Arabic", "Noto Sans Arabic", Tahoma, sans-serif; }
+html[lang="ko"] body { font-family: "Noto Serif KR", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", serif; }
+html[lang="zh-TW"] body { font-family: "Noto Serif TC", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", serif; }
+.lang-cjk h1 { letter-spacing: .06em; }

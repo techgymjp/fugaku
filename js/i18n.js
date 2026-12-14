@@ -9,8 +9,8 @@
     ja: {
       "doc.title": "富嶽三十六景　富士山どこだっけ？",
       "doc.desc": "富士山が消えた北斎の富嶽三十六景。星座をなぞるように、富士山のシルエットの輪郭をなぞって当てよう。",
-      "lang.toggle": "EN",
-      "lang.label": "Switch to English",
+      "lang.name": "日本語",
+      "lang.label": "言語",
       "sound.off": "音を消す",
       "sound.on": "音を出す",
       "title.artist": "葛飾北斎",
@@ -90,8 +90,8 @@
     en: {
       "doc.title": "Where's Mt. Fuji? — Thirty-six Views",
       "doc.desc": "Mount Fuji has vanished from Hokusai's Thirty-six Views. Trace its silhouette like a constellation to find it again.",
-      "lang.toggle": "日本語",
-      "lang.label": "日本語に切り替える",
+      "lang.name": "English",
+      "lang.label": "Language",
       "sound.off": "Mute",
       "sound.on": "Unmute",
       "title.artist": "Katsushika Hokusai",
@@ -170,27 +170,42 @@
     },
   };
 
+  // 日本語・英語以外の 13 言語は js/lang/<言語>.js にあり、ここに合流する
+  Object.assign(DICT, window.I18N_LANGS || {});
+  // 選べる言語（並び順はプルダウンの順）
+  const LANGS = ["ja", "en", "es", "pt", "de", "fr", "it", "ko", "zh-TW", "id", "ru", "vi", "tr", "th", "ar"].filter(l => DICT[l]);
+  const RTL = ["ar"];
+  // 端末やブラウザの言語コード（"pt-BR" "zh-Hant-TW" "in" など）を、このゲームの言語に合わせる
+  function match(code) {
+    if (!code) return null;
+    const c = String(code).toLowerCase().replace("_", "-");
+    if (/^zh/.test(c)) return /hant|tw|hk|mo/.test(c) ? "zh-TW" : null;
+    const base = c.split("-")[0] === "in" ? "id" : c.split("-")[0];
+    return LANGS.includes(base) ? base : null;
+  }
   const KEY = "fugaku-lang";
   function initial() {
     // web-only:start
-    // Web 版だけ、URL の ?lang=en / ?lang=ja で言語を指定できる（アプリ用のビルドでは取り除く）
-    const q = new URLSearchParams(location.search).get("lang");
-    if (q === "ja" || q === "en") return q;
+    // Web 版だけ、URL の ?lang=en などで言語を指定できる（アプリ用のビルドでは取り除く）
+    const q = match(new URLSearchParams(location.search).get("lang"));
+    if (q) return q;
     // web-only:end
-    try { const s = localStorage.getItem(KEY); if (s === "ja" || s === "en") return s; } catch (e) {}
-    return /^ja\b/i.test(navigator.language || "") ? "ja" : "en";
+    try { const s = localStorage.getItem(KEY); if (LANGS.includes(s)) return s; } catch (e) {}
+    for (const l of navigator.languages || [navigator.language]) { const m = match(l); if (m) return m; }
+    return "en";
   }
   let lang = initial();
   const listeners = [];
 
   function t(key, vars) {
-    let s = (DICT[lang] && DICT[lang][key]) ?? DICT.ja[key] ?? key;
+    let s = (DICT[lang] && DICT[lang][key]) ?? DICT.en[key] ?? DICT.ja[key] ?? key;
     if (vars) s = s.replace(/\{(\w+)\}/g, (_, k) => (k in vars ? vars[k] : `{${k}}`));
     return s;
   }
 
   function apply(root = document) {
     document.documentElement.lang = lang;
+    document.documentElement.dir = RTL.includes(lang) ? "rtl" : "ltr";
     document.title = t("doc.title");
     const md = document.querySelector('meta[name="description"]');
     if (md) md.setAttribute("content", t("doc.desc"));
@@ -202,7 +217,13 @@
         el.setAttribute(attr.trim(), t(key.trim()));
       });
     });
-    document.body.classList.toggle("lang-en", lang === "en");
+    // 日本語以外は横文字向けの字間・大きさにする（lang-en）。CJK は別に lang-cjk
+    document.body.classList.toggle("lang-en", !["ja", "ko", "zh-TW"].includes(lang));
+    document.body.classList.toggle("lang-cjk", ["ko", "zh-TW"].includes(lang));
+    root.querySelectorAll("[data-lang-select]").forEach(sel => {
+      if (!sel.options.length) LANGS.forEach(l => sel.add(new Option(DICT[l]["lang.name"], l)));
+      sel.value = lang;
+    });
   }
 
   function setLang(l) {
@@ -212,12 +233,13 @@
     listeners.forEach(fn => fn(l));
   }
 
-  document.addEventListener("click", (e) => {
-    if (e.target.closest("[data-lang-toggle]")) setLang(lang === "ja" ? "en" : "ja");
+  document.addEventListener("change", (e) => {
+    const sel = e.target.closest("[data-lang-select]");
+    if (sel && LANGS.includes(sel.value)) setLang(sel.value);
   });
 
   window.I18N = {
-    t, apply, setLang,
+    t, apply, setLang, LANGS,
     get lang() { return lang; },
     onChange(fn) { listeners.push(fn); },
   };

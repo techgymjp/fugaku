@@ -15,7 +15,8 @@
   const plugin = (name) => (NATIVE && window.Capacitor.Plugins ? window.Capacitor.Plugins[name] : null);
   const SHARE_URL = "https://techgym.jp/column/claude-code-game-fugaku/"; // 紹介記事
   const T = (k, v) => window.I18N.t(k, v);
-  const EN = () => window.I18N.lang === "en";
+  // 日本語のときだけ作品名を和題＋読みで出す。ほかの言語は英題＋和題
+  const EN = () => window.I18N.lang !== "ja";
   const stage = $("stage");
   const canvas = $("canvas");
   const ctx = canvas.getContext("2d");

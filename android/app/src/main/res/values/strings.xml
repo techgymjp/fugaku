@@ -1,7 +1,8 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">富士山どこ？</string>
-    <string name="title_activity_main">富士山どこ？</string>
+    <!-- 既定（英語）。各言語のアプリ名は values-<言語>/strings.xml -->
+    <string name="app_name">Where\'s Fuji</string>
+    <string name="title_activity_main">Where\'s Fuji</string>
     <string name="package_name">jp.techgym.fugaku</string>
     <string name="custom_url_scheme">jp.techgym.fugaku</string>
     <!-- AdMob のアプリ ID（AdMob の Android アプリ「富嶽三十六景 富士山どこだっけ？」） -->

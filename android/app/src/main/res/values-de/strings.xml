@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- ホーム画面に出るアプリ名 -->
+    <string name="app_name">Wo ist Fuji?</string>
+    <string name="title_activity_main">Wo ist Fuji?</string>
+</resources>

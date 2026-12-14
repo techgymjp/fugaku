@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- ホーム画面に出るアプリ名 -->
+    <string name="app_name">富士山在哪？</string>
+    <string name="title_activity_main">富士山在哪？</string>
+</resources>

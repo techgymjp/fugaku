@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- ホーム画面に出るアプリ名 -->
+    <string name="app_name">Где Фудзи?</string>
+    <string name="title_activity_main">Где Фудзи?</string>
+</resources>
