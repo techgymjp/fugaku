@@ -3,10 +3,28 @@
 Play Console の「ストアの掲載情報」に貼り付けて使います。既定の言語を日本語にし、「翻訳を管理」から英語（en-US）を追加してください。
 英語だけをまとめたテキストは `listing-en.txt` にあります。
 
-## 画像（このフォルダ）
+## 画像（15 言語。techgymjp/play-publisher の「Upload store listing」で登録する）
+
+画像は `docs/store/play/` にあります（play-publisher が読む置き場所）。作り直すときは `tools/make_store_images.py`。
 
 | 用途 | ファイル | サイズ |
 | --- | --- | --- |
+| アイコン（全言語共通） | `play/icon-512.png` | 512 × 512 |
+| フィーチャー グラフィック | `play/<言語コード>/feature-graphic.png` | 1024 × 500 |
+| スクリーンショット（5 枚） | `play/<言語コード>/screenshots/1-title.jpg` 〜 `5-result.jpg` | 1920 × 1080 |
+
+言語コード：ja-JP en-US es-419 pt-BR de-DE fr-FR it-IT ko-KR zh-TW id ru-RU vi tr-TR th ar。
+ゲーム画面はその言語に切り替えて撮影し、上にその言語の短い見出しを入れています。リリースノート（15 言語）は `release-notes.json`。
+
+| # | 見出し（日本語） | 見出し（英語） | 画面 |
+| --- | --- | --- | --- |
+| 1 | 北斎の名画から　富士山が消えた！ | Mt. Fuji has vanished from Hokusai's prints! | タイトル |
+| 2 | 富士山の輪郭を　指でなぞろう | Trace Fuji's outline with your finger | 出題（田子の浦をなぞっている途中） |
+| 3 | 答えは星座のように　浮かび上がる | The answer appears like a constellation | 判定（100 点） |
+| 4 | 神奈川沖浪裏も　全46図に挑戦 | The Great Wave and more — all 46 prints | 判定（神奈川沖浪裏） |
+| 5 | 称号は　「画狂老人（北斎級）」 | Earn the rank "Old Man Mad About Painting" | 結果 |
+
+--- | --- | --- |
 | アプリのアイコン | `icon-512.png` | 512 × 512 |
 | フィーチャー グラフィック（日本語） | `feature-graphic.png` | 1024 × 500 |
 | フィーチャー グラフィック（英語） | `feature-graphic-en.png` | 1024 × 500 |
@@ -93,7 +111,7 @@ Google Play にはキーワード欄がなく、**アプリ名・簡単な説明
 ■ その他
 ・琴の音色の和風BGMと効果音
 ・結果を友だちにシェア
-・日本語・英語に対応
+・15言語に対応
 ・オフラインでも遊べます（広告・シェアは通信が必要）
 
 あなたは、北斎の富士山をどこまで覚えていますか？
@@ -150,7 +168,7 @@ A relaxing brain-training puzzle for memory and observation.
 ■ FEATURES
 • Calm Japanese koto music and sound effects
 • Share your results with friends
-• English and Japanese
+• Available in 15 languages
 • Plays offline (ads and sharing need a connection)
 
 How well do you remember Hokusai's Mount Fuji?
