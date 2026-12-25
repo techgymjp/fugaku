@@ -61,7 +61,7 @@
   "share.btn": "📤 Sonucu paylaş",
   "share.title": "Fuji Dağı Nerede?",
   "share.dialog": "Sonucu paylaş",
-  "share.text": "🗻Hokusai’nin Otuz Altı Manzara’sının {n} tablosunda Fuji Dağı’nı çizdim!\n{score} puan {rank}{redo}\n#Hokusai #FujiDağı #ClaudeCode",
+  "share.text": "🗻Hokusai’nin Otuz Altı Manzara’sının {n} tablosunda Fuji Dağı’nı çizdim!\n{score} puan {rank}{redo}\n#Hokusai #FujiDağı #techgym #ClaudeCode",
   "share.redo": " ({n} tekrar)",
   "share.copied": "Kopyalandı! Sosyal medyada paylaş",
   "share.copyFail": "Kopyalanamadı",

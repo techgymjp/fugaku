@@ -61,7 +61,7 @@
   "share.btn": "📤 결과 공유",
   "share.title": "후지산은 어디?",
   "share.dialog": "결과 공유",
-  "share.text": "🗻호쿠사이의 후가쿠 36경 {n}점에서 후지산 윤곽 그리기에 도전!\n{score}점 {rank}{redo}\n#호쿠사이 #후지산 #ClaudeCode",
+  "share.text": "🗻호쿠사이의 후가쿠 36경 {n}점에서 후지산 윤곽 그리기에 도전!\n{score}점 {rank}{redo}\n#호쿠사이 #후지산 #techgym #ClaudeCode",
   "share.redo": " (다시 그리기 {n}회)",
   "share.copied": "복사했어요! SNS에 붙여 넣으세요",
   "share.copyFail": "복사하지 못했어요",

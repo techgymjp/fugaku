@@ -61,7 +61,7 @@
   "share.btn": "📤 Bagikan hasil",
   "share.title": "Di Mana Gunung Fuji?",
   "share.dialog": "Bagikan hasil",
-  "share.text": "🗻Aku menelusuri Gunung Fuji di {n} lukisan Tiga Puluh Enam Pemandangan karya Hokusai!\n{score} poin {rank}{redo}\n#Hokusai #GunungFuji #ClaudeCode",
+  "share.text": "🗻Aku menelusuri Gunung Fuji di {n} lukisan Tiga Puluh Enam Pemandangan karya Hokusai!\n{score} poin {rank}{redo}\n#Hokusai #GunungFuji #techgym #ClaudeCode",
   "share.redo": " ({n} kali ulang)",
   "share.copied": "Tersalin! Tempel di media sosialmu",
   "share.copyFail": "Gagal menyalin",

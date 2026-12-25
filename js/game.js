@@ -13,7 +13,7 @@
   // Android / iOS アプリ(Capacitor)で動いているか。Web 版では Capacitor がないので何もしない
   const NATIVE = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   const plugin = (name) => (NATIVE && window.Capacitor.Plugins ? window.Capacitor.Plugins[name] : null);
-  const SHARE_URL = "https://techgym.jp/column/claude-code-game-fugaku/"; // 紹介記事
+  const SHARE_URL = "https://techgymjp.github.io/fugaku/"; // Web 版（GitHub Pages）
   const T = (k, v) => window.I18N.t(k, v);
   // 日本語のときだけ作品名を和題＋読みで出す。ほかの言語は英題＋和題
   const EN = () => window.I18N.lang !== "ja";

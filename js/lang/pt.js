@@ -61,7 +61,7 @@
   "share.btn": "📤 Compartilhar resultado",
   "share.title": "Cadê o Fuji?",
   "share.dialog": "Compartilhar resultado",
-  "share.text": "🗻Tracei o Monte Fuji em {n} das Trinta e seis vistas de Hokusai!\n{score} pts {rank}{redo}\n#Hokusai #MonteFuji #ClaudeCode",
+  "share.text": "🗻Tracei o Monte Fuji em {n} das Trinta e seis vistas de Hokusai!\n{score} pts {rank}{redo}\n#Hokusai #MonteFuji #techgym #ClaudeCode",
   "share.redo": " ({n} novas tentativas)",
   "share.copied": "Copiado! Cole nas suas redes sociais",
   "share.copyFail": "Não foi possível copiar",

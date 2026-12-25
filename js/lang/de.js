@@ -61,7 +61,7 @@
   "share.btn": "📤 Ergebnis teilen",
   "share.title": "Wo ist der Fuji?",
   "share.dialog": "Ergebnis teilen",
-  "share.text": "🗻Ich habe den Fuji in {n} von Hokusais 36 Ansichten nachgezeichnet!\n{score} Pkt. {rank}{redo}\n#Hokusai #Fuji #ClaudeCode",
+  "share.text": "🗻Ich habe den Fuji in {n} von Hokusais 36 Ansichten nachgezeichnet!\n{score} Pkt. {rank}{redo}\n#Hokusai #Fuji #techgym #ClaudeCode",
   "share.redo": " ({n}× wiederholt)",
   "share.copied": "Kopiert! Füge es in deine sozialen Medien ein",
   "share.copyFail": "Kopieren fehlgeschlagen",

@@ -61,7 +61,7 @@
   "share.btn": "📤 Chia sẻ kết quả",
   "share.title": "Núi Phú Sĩ ở đâu?",
   "share.dialog": "Chia sẻ kết quả",
-  "share.text": "🗻Mình đã vẽ lại núi Phú Sĩ trong {n} bức “Ba mươi sáu cảnh” của Hokusai!\n{score} điểm {rank}{redo}\n#Hokusai #NuiPhuSi #ClaudeCode",
+  "share.text": "🗻Mình đã vẽ lại núi Phú Sĩ trong {n} bức “Ba mươi sáu cảnh” của Hokusai!\n{score} điểm {rank}{redo}\n#Hokusai #NuiPhuSi #techgym #ClaudeCode",
   "share.redo": " (vẽ lại {n} lần)",
   "share.copied": "Đã sao chép! Hãy dán lên mạng xã hội",
   "share.copyFail": "Không sao chép được",

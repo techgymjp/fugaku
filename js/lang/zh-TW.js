@@ -61,7 +61,7 @@
   "share.btn": "📤 分享結果",
   "share.title": "富士山在哪裡？",
   "share.dialog": "分享結果",
-  "share.text": "🗻我在北齋〈富嶽三十六景〉的 {n} 幅畫中描出了富士山！\n{score} 分 {rank}{redo}\n#葛飾北齋 #富士山 #ClaudeCode",
+  "share.text": "🗻我在北齋〈富嶽三十六景〉的 {n} 幅畫中描出了富士山！\n{score} 分 {rank}{redo}\n#葛飾北齋 #富士山 #techgym #ClaudeCode",
   "share.redo": "（重畫 {n} 次）",
   "share.copied": "已複製！貼到社群網站吧",
   "share.copyFail": "無法複製",
