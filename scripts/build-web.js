@@ -12,7 +12,7 @@ const out = path.join(root, 'www');
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out);
 // editor.html(輪郭線エディタ)と tools/ は開発用なのでアプリには入れない
-for (const item of ['index.html', 'css', 'js', 'images']) {
+for (const item of ['index.html', 'css', 'js', 'images', 'ogp.jpg']) {
   const src = path.join(root, item);
   if (fs.existsSync(src)) fs.cpSync(src, path.join(out, item), { recursive: true, filter: (p) => !p.endsWith('.gitkeep') });
 }
